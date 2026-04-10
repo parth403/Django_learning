@@ -4,6 +4,7 @@ from .models import *
 
 admin.site.register(Blog)
 admin.site.register(Document)
+admin.site.register(Image1)
 
 class BlogAdmin(admin.ModelAdmin):
     list_display=['name']

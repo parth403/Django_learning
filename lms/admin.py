@@ -11,18 +11,20 @@ class BorrowRecordInline(admin.TabularInline):
 @admin.register(Book)
 class BookAdmin(admin.ModelAdmin):
     list_display=['title']
+    list_filter=['published_date','author']
 
 
 @admin.register(Author)
 class AuthorAdmin(admin.ModelAdmin):
     list_display=['name','date_of_birth']
-    list_filter=['date_of_birth','name']
+    list_filter=['date_of_birth','nationality']
     fields=['name','bio',('date_of_birth','nationality')]
     inlines=[BorrowRecordInline]
 
 @admin.register(BorrowRecord)
 class BorrowRecordAdmin(admin.ModelAdmin):
     list_display=['book']
+    list_filter=['borrowed_on','due_date']
 
 
 

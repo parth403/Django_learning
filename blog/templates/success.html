@@ -7,5 +7,15 @@
 </head>
 <body>
     <h3>File uploaded Successfully</h3>
+    {% for media in Image1 %}
+    {% if media.image %}
+    <div style="margin: 20px 0px;">
+
+        <img src="{{ media.image.url }}" height="200px;" width="200px;">
+        <p>{{ media.name }}</p>
+
+    </div>
+    {% endif %}
+    {% endfor %}
 </body>
 </html>

@@ -32,3 +32,7 @@ class Entry(models.Model):
     
 class Document(models.Model):
      file=models.FileField(upload_to='uploads/')
+
+class Image1(models.Model):
+     name=models.CharField(max_length=40)
+     image=models.ImageField(upload_to='images/')

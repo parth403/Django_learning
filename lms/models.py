@@ -1,5 +1,8 @@
 from django.db import models
 from datetime import date
+from django.db.models import signals
+from django.dispatch import receiver
+from django.db.models.signals import post_save
 
 # Create your models here.
 class Author(models.Model):
@@ -46,6 +49,8 @@ class BorrowRecord(models.Model):
     due_date=models.DateField()
     returned_on=models.DateField(null=True,blank=True)
 
+    def __str__(self):
+        return f"{self.member.name} borrowed {self.book.title}"
     
     class Meta:
         ordering=['-borrowed_on']
@@ -56,3 +61,10 @@ class BorrowRecord(models.Model):
             return True
         return False
     
+@receiver(post_save,sender=BorrowRecord)
+def decrease_available_copies(sender,instance,created,**kwargs):
+    if created:
+        book=instance.book
+        if book.availabe_copies>0:
+            book.available_copies-=1
+            book.save()
